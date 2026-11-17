@@ -1,0 +1,134 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:#15223c;background:#f5f7fb}.app{display:flex;min-height:100vh}aside{background:#111d36;color:white;width:245px;padding:28px 22px}aside h2{font-size:22px;margin:0 0 8px}aside p{font-size:10px;letter-spacing:1.6px;color:#93a6c7}nav{margin-top:55px;line-height:3.8;font-size:15px}nav small{font-size:9px;color:#8c9bb2}main{padding:32px 42px;flex:1;min-width:0}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}header h1{font-size:27px}.panel,.stats article{background:#fff;border:1px solid #e6ebf3;border-radius:14px;padding:26px;box-shadow:0 6px 25px #192c4d08}.login{max-width:450px;margin:55px auto}/* Only apply grid to our own forms, not Clerk */
+.login form:not(.cl-form) {
+  display: grid;
+  gap: 14px;
+}.panel h2{margin-top:0}input{padding:13px;border:1px solid #d8e0ed;border-radius:8px;font:inherit;min-width:0}button{background:#375cf6;color:#fff;border:0;padding:13px 18px;border-radius:8px;cursor:pointer;font-weight:600}.link{background:transparent;color:#375cf6;padding:14px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:24px}.stats h2{font-size:28px;margin:12px 0 0}.stats label{color:#66738c}.heading{display:flex;justify-content:space-between}.inline{display:flex;gap:10px;margin:20px 0}.inline input{flex:1}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:15px;border-bottom:1px solid #e7ecf5}th{color:#64748b}.message{padding:15px;background:#eaf0ff;border-radius:8px;overflow-wrap:anywhere}@media(max-width:750px){aside{width:80px;padding:20px 10px}aside h2{font-size:12px}aside p,nav small{display:none}nav{font-size:10px}main{padding:20px}.stats{grid-template-columns:1fr}.inline{flex-direction:column}}
+
+
+/* Leads Management */
+
+nav div {
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+nav div:hover {
+  color: #91b4ff;
+}
+
+.lead-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+.lead-grid input,
+.lead-grid select,
+.lead-filters input,
+.lead-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #d5dff0;
+  border-radius: 8px;
+  background: white;
+  color: #172b4d;
+  box-sizing: border-box;
+}
+
+.panel textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 13px;
+  border: 1px solid #d5dff0;
+  border-radius: 8px;
+  resize: vertical;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+  font-family: inherit;
+}
+
+.lead-actions,
+.table-actions,
+.lead-filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lead-filters {
+  margin: 20px 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-actions button {
+  padding: 8px 12px;
+}
+
+button.danger {
+  background: #dc3545;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .lead-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lead-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+
+/* TechVision professional dashboard — append to frontend/src/style.css */
+.tv-dashboard{display:flex;flex-direction:column;gap:22px;padding-bottom:28px}
+.tv-dashboard-top,.tv-dashboard-section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tv-dashboard-top h2,.tv-dashboard-section-title h3{margin:0}
+.tv-dashboard-top p,.tv-dashboard-section-title span{margin:5px 0 0;color:#718096;font-size:13px}
+.tv-dashboard-error{padding:12px;border-radius:8px;background:#fff0f0;color:#a32626}
+.tv-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tv-stat,.tv-finance,.tv-dashboard-panel{background:#fff;border:1px solid #e6eaf1;border-radius:14px;padding:20px;box-shadow:0 3px 15px rgba(16,24,40,.035);min-width:0}
+.tv-stat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#68758a;font-size:13px}
+.tv-stat-icon{background:#f0f3ff;border-radius:9px;padding:8px;color:#4f46e5;font-size:17px}
+.tv-stat strong{display:block;margin-top:15px;font-size:29px;line-height:1.2;color:#17233b}
+.tv-finance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.tv-finance-heading{font-weight:800;font-size:18px;color:#17233b;margin-bottom:16px}
+.tv-finance-heading span{font-weight:400;font-size:12px;color:#8490a1;margin-left:8px}
+.tv-finance>div:not(.tv-finance-heading):not(.tv-progress){display:flex;justify-content:space-between;gap:12px;margin:12px 0;font-size:13px}
+.tv-finance>div>span{color:#69758a}.tv-finance strong{color:#1f2937;text-align:right}.tv-finance .tv-positive{color:#16804a}.tv-finance .tv-warning{color:#c27819}
+.tv-progress,.tv-chart-track{height:9px;border-radius:20px;background:#edf1f8;overflow:hidden}
+.tv-progress>div{height:100%;border-radius:20px;background:#22a06b}
+.tv-finance small{display:block;margin-top:8px;color:#7a8798}
+.tv-dashboard-panels{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start}
+.tv-dashboard-panel h3{margin:0 0 18px;color:#17233b}
+.tv-chart-row{margin-bottom:18px}.tv-chart-row>div:first-child{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:#526178}
+.tv-chart-track>div{height:100%;background:#5b5bd6;border-radius:20px}
+.tv-dashboard-panel table{width:100%;border-collapse:collapse;font-size:13px}
+.tv-dashboard-panel th,.tv-dashboard-panel td{text-align:left;padding:11px 10px;border-bottom:1px solid #eef0f5;white-space:nowrap}
+.tv-dashboard-panel th{color:#66758a;font-weight:600}
+@media(max-width:1050px){.tv-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-dashboard-panels{grid-template-columns:1fr}}
+@media(max-width:540px){.tv-stat-grid{grid-template-columns:1fr 1fr;gap:9px}.tv-stat{padding:12px}.tv-stat strong{font-size:23px}.tv-finance,.tv-dashboard-panel{padding:14px}}
+
+/* TechVision Logo Size Fix */
+
+aside .brand-logo {
+  display: block !important;
+  width: 165px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 100px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  margin: 0 0 10px 0 !important;
+}
+
+aside {
+  overflow-x: hidden;
+}

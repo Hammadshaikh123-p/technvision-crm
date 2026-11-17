@@ -1,0 +1,531 @@
+/* TECHNVISION CRM — RESPONSIVE LAYOUT PATCH
+   Import after style.css and technvision-theme.css.
+   Preserves the existing dark purple theme. */
+
+html, body, #root { width: 100%; min-height: 100%; }
+body { overflow-x: hidden; }
+.app { width: 100%; min-height: 100vh; }
+
+/* Sidebar and content */
+.app:has(> aside) { display: flex; align-items: stretch; }
+.app > aside {
+  flex: 0 0 245px;
+  width: 245px;
+  min-width: 0;
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.app > aside .brand-logo { max-width: 100% !important; height: auto !important; }
+.app > aside nav {
+  margin-top: 26px;
+  line-height: 1.45;
+  gap: 5px;
+  min-height: 0;
+}
+.app > aside nav div {
+  padding: 12px 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.app > aside nav .tv-sidebar-logout { margin-top: auto !important; }
+.app > main {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  max-width: 100%;
+  padding: 26px clamp(18px, 3vw, 42px);
+}
+.app > main > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-radius: 14px;
+}
+.app > main > header h1 { margin: 0; font-size: clamp(21px, 2.2vw, 28px); overflow-wrap: anywhere; }
+
+/* Cards and dashboard */
+.app .panel, .app .tv-stat, .app .tv-finance, .app .tv-dashboard-panel,
+.app .tv-profile-card { min-width: 0; max-width: 100%; }
+.app .panel { padding: clamp(16px, 2vw, 26px); }
+.app .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.app .tv-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.app .tv-finance-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.app .tv-dashboard-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.app .tv-dashboard-panel { overflow-x: auto; }
+.app .tv-dashboard-panel table { min-width: 480px; }
+.app .tv-stat strong, .app .tv-finance strong { overflow-wrap: anywhere; }
+
+/* Forms and controls */
+.app input, .app select, .app textarea, .app button { max-width: 100%; font: inherit; }
+.app input, .app select, .app textarea { min-width: 0; }
+.app select { padding: 12px 13px; }
+.app .lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app .inline, .app .lead-filters, .app .lead-actions, .app .table-actions,
+.app .heading { flex-wrap: wrap; min-width: 0; }
+.app .inline > input, .app .inline > select { flex: 1 1 180px; }
+.app .heading { align-items: center; gap: 12px; }
+.app button { line-height: 1.35; white-space: normal; }
+.app .table-actions { gap: 7px; }
+.app .table-actions button { padding: 9px 11px; }
+
+/* Wide tables scroll inside their own area, not the entire page */
+.app .table-wrap { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.app .panel:has(> table) { overflow-x: auto; }
+.app .panel > table, .app .table-wrap > table { min-width: 620px; }
+.app th, .app td { padding: 12px 13px; vertical-align: middle; }
+.app td { overflow-wrap: anywhere; }
+.app th { white-space: nowrap; }
+
+/* Profile */
+.app .tv-profile-page { width: 100%; max-width: 1200px; }
+.app .tv-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app .tv-profile-banner { min-width: 0; }
+.app .tv-profile-identity strong { overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.app .tv-profile-dropdown { max-width: calc(100vw - 32px); }
+
+/* Login without sidebar */
+.app:not(:has(> aside)) > main { width: 100%; max-width: 100%; }
+
+@media (max-width: 1200px) {
+  .app .tv-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app .tv-dashboard-panels { grid-template-columns: minmax(0, 1fr); }
+  .app .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .app > aside { flex-basis: 205px; width: 205px; padding: 20px 12px; }
+  .app > main { padding: 20px 16px; }
+  .app .tv-profile-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .app:has(> aside) { display: block; }
+  .app > aside {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 14px 16px;
+    overflow: visible;
+  }
+  .app > aside .brand-logo { width: 130px !important; max-height: 65px !important; }
+  .app > aside nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .app > aside nav div, .app > aside nav .tv-sidebar-logout {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0 !important;
+    padding: 10px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .app > main { width: 100%; padding: 16px 12px; }
+  .app > main > header { padding: 14px; }
+  .app .stats, .app .tv-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app .tv-stat { padding: 13px; }
+  .app .tv-stat strong { font-size: 23px; }
+  .app .lead-grid { grid-template-columns: 1fr; }
+  .app .inline, .app .lead-filters { flex-direction: column; align-items: stretch; }
+  .app .inline > input, .app .inline > select { flex-basis: auto; width: 100%; }
+  .app .tv-profile-banner { flex-wrap: wrap; padding: 18px; }
+  .app .tv-profile-page .tv-profile-card { padding: 18px; }
+  .app .tv-profile-trigger { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .app .stats, .app .tv-stat-grid { grid-template-columns: 1fr; }
+}
+
+
+/* TECHNVISION CRM - FINAL SPACING FIX */
+
+/* Main content spacing */
+.app > main {
+  padding: 32px 36px 50px !important;
+}
+
+/* Separate panels properly */
+.app main > .panel,
+.app main > div > .panel,
+.app main section.panel {
+  margin-bottom: 26px !important;
+}
+
+.app .panel {
+  padding: 28px !important;
+}
+
+/* Headings */
+.app .panel h2 {
+  margin: 0 0 24px !important;
+  line-height: 1.35;
+}
+
+.app .panel h3 {
+  margin-bottom: 18px !important;
+}
+
+/* Forms and inputs */
+.app .lead-grid {
+  gap: 18px 20px !important;
+  margin-bottom: 22px !important;
+}
+
+.app .inline,
+.app .lead-filters {
+  gap: 14px !important;
+  margin: 22px 0 24px !important;
+  flex-wrap: wrap;
+}
+
+.app input,
+.app select,
+.app textarea {
+  min-height: 46px;
+}
+
+.app form {
+  margin-bottom: 22px;
+}
+
+.app form label {
+  line-height: 1.5;
+}
+
+/* Buttons */
+.app button {
+  min-height: 40px;
+}
+
+.app .table-actions,
+.app .lead-actions {
+  display: flex;
+  gap: 10px !important;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.app .table-actions button {
+  padding: 9px 14px !important;
+}
+
+/* Tables */
+.app .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+  margin-bottom: 12px;
+}
+
+.app table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.app th,
+.app td {
+  padding: 18px 15px !important;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.app tbody tr {
+  height: 64px;
+}
+
+/* Dashboard */
+.app .tv-dashboard {
+  gap: 28px !important;
+}
+
+.app .tv-stat-grid,
+.app .tv-finance-grid,
+.app .tv-dashboard-panels {
+  gap: 20px !important;
+}
+
+.app .tv-stat,
+.app .tv-finance,
+.app .tv-dashboard-panel {
+  padding: 24px !important;
+}
+
+/* Sidebar */
+.app > aside nav {
+  margin-top: 30px;
+  gap: 5px;
+}
+
+.app > aside nav div {
+  padding: 12px 14px;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .app > main {
+    padding: 24px 20px 40px !important;
+  }
+
+  .app .panel {
+    padding: 20px !important;
+  }
+
+  .app .tv-dashboard-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app > main {
+    padding: 16px !important;
+  }
+
+  .app .panel {
+    padding: 18px !important;
+  }
+
+  .app .lead-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app .inline,
+  .app .lead-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .app th,
+  .app td {
+    padding: 14px 12px !important;
+  }
+}
+
+
+/* TECHNVISION CRM - TEAMS MANAGEMENT */
+
+.tv-teams-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.tv-teams-page .panel {
+  padding: 28px;
+  margin-bottom: 0;
+}
+
+.tv-teams-page .heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.tv-teams-page .heading h2 {
+  margin: 0;
+}
+
+.tv-teams-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tv-teams-page label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.tv-teams-page input,
+.tv-teams-page select,
+.tv-teams-page textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border-radius: 9px;
+}
+
+.tv-teams-page .lead-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tv-teams-page .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.tv-teams-page table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tv-teams-page th,
+.tv-teams-page td {
+  padding: 16px 18px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tv-teams-page .table-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tv-teams-page button {
+  min-height: 42px;
+}
+
+@media (max-width: 768px) {
+  .tv-teams-page .lead-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tv-teams-page .panel {
+    padding: 18px;
+  }
+
+  .tv-teams-page th,
+  .tv-teams-page td {
+    padding: 12px;
+  }
+}
+
+/* Technvision CRM - Clerk Login Form Fix */
+
+.cl-rootBox,
+.cl-cardBox {
+  width: 100% !important;
+  max-width: 440px !important;
+}
+
+.cl-card {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.cl-main,
+.cl-form,
+.cl-formField,
+.cl-formFieldRow,
+.cl-formButtonPrimary,
+.cl-socialButtons,
+.cl-socialButtonsBlockButton {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.cl-formFieldInput,
+.cl-formFieldInput__identifier,
+.cl-formFieldInput__password {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.cl-formFieldInputShowPasswordButton {
+  flex-shrink: 0;
+}
+
+.cl-formButtonPrimary {
+  min-height: 44px;
+}
+
+@media (max-width: 480px) {
+  .cl-rootBox,
+  .cl-cardBox {
+    max-width: 100% !important;
+  }
+}
+
+/* Clerk Login - Full Width Fix */
+
+.cl-signIn-root .cl-card,
+.cl-signIn-root .cl-main,
+.cl-signIn-root .cl-form,
+.cl-signIn-root .cl-formFieldRow,
+.cl-signIn-root .cl-formField,
+.cl-signIn-root .cl-formFieldInput,
+.cl-signIn-root .cl-formButtonPrimary,
+.cl-signIn-root .cl-socialButtons,
+.cl-signIn-root .cl-socialButtonsBlockButton {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+.cl-signIn-root .cl-formFieldInputGroup {
+  width: 100% !important;
+  max-width: none !important;
+  display: flex !important;
+}
+
+.cl-signIn-root .cl-formFieldInputGroup .cl-formFieldInput {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.cl-signIn-root .cl-formFieldInputShowPasswordButton {
+  flex: 0 0 auto !important;
+}
+
+/* Technvision Clerk Login Width Fix */
+
+.tv-clerk-login {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tv-clerk-login .cl-rootBox,
+.tv-clerk-login .cl-cardBox,
+.tv-clerk-login .cl-card,
+.tv-clerk-login .cl-main,
+.tv-clerk-login .cl-form {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.tv-clerk-login .cl-formFieldRow,
+.tv-clerk-login .cl-formField,
+.tv-clerk-login .cl-formFieldInputGroup,
+.tv-clerk-login .cl-formFieldInput,
+.tv-clerk-login .cl-formButtonPrimary {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+.tv-clerk-login .cl-formFieldInputGroup {
+  display: flex !important;
+}
+
+.tv-clerk-login .cl-formFieldInputGroup .cl-formFieldInput {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}

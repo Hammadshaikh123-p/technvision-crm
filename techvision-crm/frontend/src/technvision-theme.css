@@ -1,0 +1,675 @@
+
+/* TECHNVISION CRM — DARK PURPLE THEME */
+
+:root {
+  color-scheme: dark;
+  --tv-bg: #0b0b12;
+  --tv-sidebar: #11101b;
+  --tv-card: #191724;
+  --tv-border: #30283f;
+  --tv-purple: #ad2cf5;
+  --tv-text: #f7f4ff;
+  --tv-muted: #a9a2bb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  background: var(--tv-bg);
+  color: var(--tv-text);
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.app {
+  background: var(--tv-bg);
+  color: var(--tv-text);
+  min-height: 100vh;
+}
+
+/* Sidebar */
+
+.app > aside {
+  background: var(--tv-sidebar) !important;
+  color: var(--tv-text);
+  border-right: 1px solid var(--tv-border);
+}
+
+.app > aside p {
+  color: var(--tv-muted);
+}
+
+.app > aside nav div {
+  color: #d7d1e4;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.app > aside nav div:hover {
+  background: #2a193c;
+  color: #fff;
+}
+
+/* Logo */
+
+.app > aside .brand-logo {
+  display: block;
+  width: 165px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 100px !important;
+  object-fit: contain;
+  position: static !important;
+  transform: none !important;
+}
+
+/* Main content */
+
+.app > main {
+  background: var(--tv-bg);
+  color: var(--tv-text);
+  min-width: 0;
+}
+
+.app > main > header {
+  background: #12101b;
+  border-bottom: 1px solid var(--tv-border);
+  color: var(--tv-text);
+}
+
+.app h1,
+.app h2,
+.app h3,
+.app h4,
+.app strong {
+  color: var(--tv-text);
+}
+
+.app p,
+.app label,
+.app small {
+  color: var(--tv-muted);
+}
+
+/* Cards and panels */
+
+.app .panel,
+.app .tv-stat,
+.app .tv-finance,
+.app .tv-dashboard-panel {
+  background: var(--tv-card) !important;
+  border: 1px solid var(--tv-border) !important;
+  color: var(--tv-text);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #00000024;
+}
+
+.app .tv-stat-head,
+.app .tv-dashboard-section-title span {
+  color: var(--tv-muted);
+}
+
+.app .tv-stat-icon {
+  background: #301b47;
+  color: #d68cff;
+}
+
+/* Inputs */
+
+.app input,
+.app select,
+.app textarea {
+  background: #12101b !important;
+  color: #fff !important;
+  border: 1px solid #40344f !important;
+  border-radius: 9px;
+  outline: none;
+}
+
+.app input:focus,
+.app select:focus,
+.app textarea:focus {
+  border-color: var(--tv-purple) !important;
+  box-shadow: 0 0 0 3px #ad2cf522;
+}
+
+.app input::placeholder,
+.app textarea::placeholder {
+  color: #81788f;
+}
+
+/* Buttons */
+
+.app button:not(.link) {
+  background: linear-gradient(135deg, #ad2cf5, #7924d4);
+  color: #fff;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.app button:not(.link):hover {
+  filter: brightness(1.13);
+}
+
+.app button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.app button.danger {
+  background: #80283b;
+}
+
+.app button.link {
+  color: #d58cff;
+}
+
+/* Tables */
+
+.app table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--tv-text);
+}
+
+.app th {
+  background: #211a30;
+  color: #d6cce7;
+  border-bottom: 1px solid var(--tv-border);
+}
+
+.app td {
+  border-bottom: 1px solid var(--tv-border);
+  color: #e5deef;
+}
+
+.app tbody tr:hover {
+  background: #251b34;
+}
+
+/* Dashboard charts */
+
+.app .tv-chart-track,
+.app .tv-progress {
+  background: #352b43;
+}
+
+.app .tv-chart-track > div,
+.app .tv-progress > div {
+  background: linear-gradient(90deg, #ad2cf5, #d17cff);
+}
+
+.app .tv-positive {
+  color: #58d5a3;
+}
+
+.app .tv-warning {
+  color: #ffbc70;
+}
+
+/* Messages */
+
+.app .message {
+  background: #28183b;
+  color: #f1dcff;
+  border: 1px solid #69378c;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #100e18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #514064;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ad2cf5;
+}
+
+
+/* TECHNVISION — PROFILE DROPDOWN FIX */
+
+.app .profile-menu,
+.app .profile-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.app .profile-trigger,
+.app .profile-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: auto !important;
+  min-width: 170px;
+  padding: 8px 12px !important;
+  background: #21172f !important;
+  border: 1px solid #49335e !important;
+  border-radius: 12px !important;
+  text-align: left;
+}
+
+.app .profile-trigger span,
+.app .profile-button span {
+  display: block;
+  min-width: 0;
+}
+
+.app .profile-dropdown-menu,
+.app .profile-menu-content {
+  position: absolute !important;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1000;
+  width: 230px;
+  padding: 8px;
+  background: #1b1426 !important;
+  border: 1px solid #49335e;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px #0008;
+}
+
+.app .profile-dropdown-menu button,
+.app .profile-menu-content button {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 3px 0;
+  padding: 11px 12px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 8px;
+  color: #eee5f8;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.app .profile-dropdown-menu button:hover,
+.app .profile-menu-content button:hover {
+  background: #362149 !important;
+}
+
+
+/* TECHNVISION — FINAL PROFILE DROPDOWN FIX */
+
+.app .tv-profile-menu-wrap {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-shrink: 0;
+}
+
+.app .tv-profile-trigger {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: auto !important;
+  min-width: 185px;
+  padding: 8px 12px !important;
+  background: #21172f !important;
+  border: 1px solid #49335e !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  text-align: left !important;
+}
+
+.app .tv-profile-trigger .tv-avatar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: #ad2cf5 !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  overflow: hidden !important;
+}
+
+.app .tv-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50%;
+}
+
+.app .tv-profile-identity {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.app .tv-profile-identity strong {
+  display: block !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: #fff !important;
+  white-space: nowrap;
+}
+
+.app .tv-profile-identity small {
+  display: block !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  color: #bca9d1 !important;
+  text-transform: capitalize;
+}
+
+.app .tv-profile-dropdown {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  left: auto !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  width: 230px !important;
+  min-width: 230px !important;
+  padding: 8px !important;
+  background: #1b1426 !important;
+  border: 1px solid #49335e !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 40px #0009 !important;
+}
+
+.app .tv-profile-dropdown button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  color: #eee5f8 !important;
+  font-size: 13px !important;
+  text-align: left !important;
+  white-space: nowrap;
+}
+
+.app .tv-profile-dropdown button:hover {
+  background: #362149 !important;
+}
+
+.app .tv-profile-dropdown .tv-logout {
+  color: #ff9da8 !important;
+  border-top: 1px solid #49335e !important;
+  border-radius: 0 0 8px 8px !important;
+  margin-top: 4px !important;
+}
+
+
+/* Full width layout before login */
+
+.app:not(:has(> aside)) {
+  display: block !important;
+}
+
+.app:not(:has(> aside)) > main {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.app:not(:has(> aside)) .login {
+  width: 100%;
+  max-width: 460px;
+  margin: 65px auto;
+}
+
+
+/* Technvision Sidebar Logout */
+
+.app > aside {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh;
+}
+
+.app > aside nav {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1;
+}
+
+.app > aside nav .tv-sidebar-logout {
+  margin-top: auto !important;
+  margin-bottom: 15px;
+  padding: 13px 16px;
+  color: #ff9ca8 !important;
+  background: #2c1826;
+  border: 1px solid #593040;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.app > aside nav .tv-sidebar-logout:hover {
+  background: #542236 !important;
+  color: white !important;
+}
+
+
+/* ===== TECHNVISION PROFILE PAGE ===== */
+
+.tv-profile-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 0 32px;
+}
+
+.tv-profile-banner {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px 30px;
+  margin-bottom: 24px;
+  background: #191525;
+  border: 1px solid #352747;
+  border-radius: 18px;
+}
+
+.tv-profile-banner .tv-avatar-large {
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b52aff, #7021d6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.tv-profile-banner .tv-avatar-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.tv-profile-banner h2 {
+  margin: 0 0 7px;
+  font-size: 25px;
+  color: #fff;
+}
+
+.tv-profile-banner p {
+  margin: 0 0 10px;
+  color: #b7abc9;
+  font-size: 14px;
+}
+
+.tv-role-badge {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #36204f;
+  color: #d8a8ff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.tv-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.tv-profile-page .tv-profile-card {
+  padding: 28px;
+  background: #191525;
+  border: 1px solid #352747;
+  border-radius: 18px;
+  min-width: 0;
+}
+
+.tv-profile-card h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 21px;
+}
+
+.tv-profile-card > p {
+  margin: 0 0 24px;
+  color: #a99bbd;
+  font-size: 14px;
+}
+
+.tv-profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tv-profile-card form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  color: #d7cde5;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tv-profile-card form input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 12px 14px;
+  margin: 0;
+  background: #110f1b;
+  color: #fff;
+  border: 1px solid #443354;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+}
+
+.tv-profile-card form input:focus {
+  border-color: #a52af0;
+  box-shadow: 0 0 0 3px rgba(165, 42, 240, 0.14);
+}
+
+.tv-profile-card form button[type="submit"] {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 11px 24px;
+  margin-top: 4px;
+  background: linear-gradient(135deg, #b52aff, #7921d6);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tv-profile-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tv-account-info {
+  margin-top: 22px;
+}
+
+.tv-account-info p {
+  text-transform: capitalize;
+}
+
+.tv-profile-notice {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border: 1px solid #593179;
+  background: #281738;
+  color: #e5c9ff;
+  border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+  .tv-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .tv-profile-banner {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .tv-profile-banner .tv-avatar-large {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    font-size: 26px;
+  }
+
+  .tv-profile-page .tv-profile-card {
+    padding: 20px;
+  }
+}
+
+
