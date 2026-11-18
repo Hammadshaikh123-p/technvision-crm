@@ -7,7 +7,7 @@ import './technvision-theme.css';
 import './technvision-layout-fix.css';
 import techvisionLogo from './assets/techvision-logo.webp';
 
-const API_URL = 'https://technvision-crm-api.vercel.app';
+const API_URL = (import.meta.env.VITE_API_URL || 'https://technvision-crm-api.vercel.app').replace(/\/$/, '');
 
 function App() {
   const { isLoaded, isSignedIn, getToken } = useAuth();
@@ -35,7 +35,7 @@ function App() {
       try {
         const token = await getToken();
         if (!token) throw new Error('Clerk session token is missing. Sign in again.');
-        const response = await fetch(`${API}/profile`, {
+        const response = await fetch(`${API_URL}/profile`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const data = await response.json().catch(() => ({}));
@@ -638,7 +638,7 @@ function editTeam(team) {
 
   async function request(path, method = 'GET', body, token) {
     const clerkToken = token || (isSignedIn ? await getToken() : null);
-    const r = await fetch(API + path, {
+    const r = await fetch(API_URL + path, {
       method,
       headers: {
         'Content-Type': 'application/json',
