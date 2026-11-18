@@ -7,7 +7,7 @@ import './technvision-theme.css';
 import './technvision-layout-fix.css';
 import techvisionLogo from './assets/techvision-logo.webp';
 
-const API = 'http://localhost:5000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 function App() {
   const { isLoaded, isSignedIn, getToken } = useAuth();
