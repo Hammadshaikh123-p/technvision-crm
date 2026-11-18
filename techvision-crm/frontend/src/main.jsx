@@ -7,7 +7,7 @@ import './technvision-theme.css';
 import './technvision-layout-fix.css';
 import techvisionLogo from './assets/techvision-logo.webp';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_URL = 'https://technvision-crm-api.vercel.app';
 
 function App() {
   const { isLoaded, isSignedIn, getToken } = useAuth();
