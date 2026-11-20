@@ -7,7 +7,9 @@ import './technvision-theme.css';
 import './technvision-layout-fix.css';
 import techvisionLogo from './assets/techvision-logo.webp';
 
-const API_URL = (import.meta.env.VITE_API_URL || 'https://technvision-crm-api.vercel.app').replace(/\/$/, '');
+// All CRM routes are mounted under /api on the backend.
+// Accept either a server origin or an environment URL already ending in /api.
+const API_URL = `${(import.meta.env.VITE_API_URL || 'https://technvision-crm-api.vercel.app').replace(/\/+$/, '').replace(/\/api$/, '')}/api`;
 
 function App() {
   const { isLoaded, isSignedIn, getToken } = useAuth();
