@@ -19,12 +19,32 @@ import contactRoutes from './routes/contacts.js';
 
 const app = express();
 
+// Allowed frontend URLs
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://technvision-crm.vercel.app',
+  'https://technvision-crm-git-clerk-cf5873-hammadjameel121-7339s-projects.vercel.app',
+  ...(process.env.CLIENT_URL || '')
+    .split(',')
+    .map(url => url.trim())
+    .filter(Boolean)
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173'
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('CORS origin not allowed'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 
 app.use(express.json());
 
+// MongoDB connection
 const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
 let connectionPromise;
 
@@ -48,12 +68,18 @@ function connectDB() {
   return connectionPromise;
 }
 
+// Health check
 app.get('/api/health', async (_req, res) => {
   try {
     await connectDB();
-    res.json({ status: 'ok', database: 'connected' });
+
+    res.json({
+      status: 'ok',
+      database: 'connected'
+    });
   } catch (error) {
     console.error('Database connection failed:', error.message);
+
     res.status(503).json({
       status: 'error',
       database: 'disconnected'
@@ -61,6 +87,7 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+// Ensure database is connected
 app.use('/api', async (_req, res, next) => {
   try {
     await connectDB();
@@ -70,6 +97,7 @@ app.use('/api', async (_req, res, next) => {
   }
 });
 
+// CRM routes
 app.use('/api/auth', authRoutes);
 app.use('/api/clients', clientRoutes);
 app.use('/api/leads', leadRoutes);
@@ -83,18 +111,30 @@ app.use('/api/users', userRoutes);
 app.use('/api/teams', teamRoutes);
 app.use('/api/contacts', contactRoutes);
 
+// Error handler
 app.use((err, _req, res, _next) => {
   console.error(err);
 
-  if (err.name === 'ValidationError') {
-    return res.status(400).json({ message: err.message });
+  if (err.message === 'CORS origin not allowed') {
+    return res.status(403).json({
+      message: 'Origin not allowed'
+    });
   }
 
-  res.status(500).json({ message: 'Server error' });
+  if (err.name === 'ValidationError') {
+    return res.status(400).json({
+      message: err.message
+    });
+  }
+
+  res.status(500).json({
+    message: 'Server error'
+  });
 });
 
 export default app;
 
+// Local development server
 if (!process.env.VERCEL) {
   const port = process.env.PORT || 5000;
 
