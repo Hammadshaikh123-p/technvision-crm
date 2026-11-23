@@ -417,86 +417,8 @@ body { overflow-x: hidden; }
   }
 }
 
-/* Technvision CRM - Clerk Login Form Fix */
-
-.cl-rootBox,
-.cl-cardBox {
-  width: 100% !important;
-  max-width: 440px !important;
-}
-
-.cl-card {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.cl-main,
-.cl-form,
-.cl-formField,
-.cl-formFieldRow,
-.cl-formButtonPrimary,
-.cl-socialButtons,
-.cl-socialButtonsBlockButton {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.cl-formFieldInput,
-.cl-formFieldInput__identifier,
-.cl-formFieldInput__password {
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
-
-.cl-formFieldInputShowPasswordButton {
-  flex-shrink: 0;
-}
-
-.cl-formButtonPrimary {
-  min-height: 44px;
-}
-
-@media (max-width: 480px) {
-  .cl-rootBox,
-  .cl-cardBox {
-    max-width: 100% !important;
-  }
-}
-
-/* Clerk Login - Full Width Fix */
-
-.cl-signIn-root .cl-card,
-.cl-signIn-root .cl-main,
-.cl-signIn-root .cl-form,
-.cl-signIn-root .cl-formFieldRow,
-.cl-signIn-root .cl-formField,
-.cl-signIn-root .cl-formFieldInput,
-.cl-signIn-root .cl-formButtonPrimary,
-.cl-signIn-root .cl-socialButtons,
-.cl-signIn-root .cl-socialButtonsBlockButton {
-  width: 100% !important;
-  max-width: none !important;
-  box-sizing: border-box !important;
-}
-
-.cl-signIn-root .cl-formFieldInputGroup {
-  width: 100% !important;
-  max-width: none !important;
-  display: flex !important;
-}
-
-.cl-signIn-root .cl-formFieldInputGroup .cl-formFieldInput {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-}
-
-.cl-signIn-root .cl-formFieldInputShowPasswordButton {
-  flex: 0 0 auto !important;
-}
-
-/* Technvision Clerk Login Width Fix */
-
+/* Clerk login styling is scoped to the login screen only.
+   Do not apply width overrides to Clerk's UserProfile modal. */
 .tv-clerk-login {
   width: 100%;
   box-sizing: border-box;
@@ -506,16 +428,14 @@ body { overflow-x: hidden; }
 .tv-clerk-login .cl-cardBox,
 .tv-clerk-login .cl-card,
 .tv-clerk-login .cl-main,
-.tv-clerk-login .cl-form {
-  width: 100% !important;
-  max-width: none !important;
-}
-
+.tv-clerk-login .cl-form,
 .tv-clerk-login .cl-formFieldRow,
 .tv-clerk-login .cl-formField,
 .tv-clerk-login .cl-formFieldInputGroup,
 .tv-clerk-login .cl-formFieldInput,
-.tv-clerk-login .cl-formButtonPrimary {
+.tv-clerk-login .cl-formButtonPrimary,
+.tv-clerk-login .cl-socialButtons,
+.tv-clerk-login .cl-socialButtonsBlockButton {
   width: 100% !important;
   max-width: none !important;
   box-sizing: border-box !important;
@@ -529,3 +449,38 @@ body { overflow-x: hidden; }
   flex: 1 1 auto !important;
   min-width: 0 !important;
 }
+
+.tv-clerk-login .cl-formFieldInputShowPasswordButton {
+  flex: 0 0 auto !important;
+}
+
+
+/* Clerk Account Modal — Layout Fix */
+
+@media (min-width: 641px) {
+  .cl-userProfile-root .cl-cardBox {
+    width: min(900px, calc(100vw - 40px)) !important;
+    max-width: calc(100vw - 40px) !important;
+  }
+
+  .cl-userProfile-root .cl-card {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .cl-userProfile-root .cl-navbar {
+    flex: 0 0 220px !important;
+    min-width: 220px !important;
+  }
+
+  .cl-userProfile-root .cl-page {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+  }
+}
+
+.cl-userProfile-root .cl-profileSectionPrimaryButton {
+  max-width: 100% !important;
+  white-space: normal !important;
+}
+
